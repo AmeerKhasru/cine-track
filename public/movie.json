@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "title": "Inception",
+    "year": 2010,
+    "rating": 8.8,
+    "genre": "Sci-Fi",
+    "duration": "2h 28m",
+    "poster": "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=1000&auto=format&fit=crop",
+    "description": "A thief who steals corporate secrets through the use of dream-sharing technology."
+  },
+  {
+    "id": 2,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "rating": 9.0,
+    "genre": "Action",
+    "duration": "2h 32m",
+    "poster": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1000&auto=format&fit=crop",
+    "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham."
+  },
+  {
+    "id": 3,
+    "title": "Interstellar",
+    "year": 2014,
+    "rating": 8.7,
+    "genre": "Adventure",
+    "duration": "2h 49m",
+    "poster": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1000&auto=format&fit=crop",
+    "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival."
+  },
+  {
+    "id": 4,
+    "title": "The Matrix",
+    "year": 1999,
+    "rating": 8.7,
+    "genre": "Sci-Fi",
+    "duration": "2h 16m",
+    "poster": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=1000&auto=format&fit=crop",
+    "description": "A computer hacker learns from mysterious rebels about the true nature of his reality."
+  },
+  {
+    "id": 5,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "rating": 8.9,
+    "genre": "Crime",
+    "duration": "2h 34m",
+    "poster": "https://images.unsplash.com/photo-1598897349388-fb22f7783637?q=80&w=1000&auto=format&fit=crop",
+    "description": "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four tales of violence."
+  },
+  {
+    "id": 6,
+    "title": "Avatar: The Way of Water",
+    "year": 2022,
+    "rating": 7.6,
+    "genre": "Fantasy",
+    "duration": "3h 12m",
+    "poster": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop",
+    "description": "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora."
+  },
+  {
+    "id": 7,
+    "title": "The Godfather",
+    "year": 1972,
+    "rating": 9.2,
+    "genre": "Crime",
+    "duration": "2h 55m",
+    "poster": "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?q=80&w=1000&auto=format&fit=crop",
+    "description": "The aging patriarch of an organized crime dynasty transfers control to his reluctant son."
+  },
+  {
+    "id": 8,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "rating": 8.6,
+    "genre": "Animation",
+    "duration": "2h 20m",
+    "poster": "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?q=80&w=1000&auto=format&fit=crop",
+    "description": "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People."
+  },
+  {
+    "id": 9,
+    "title": "Oppenheimer",
+    "year": 2023,
+    "rating": 8.4,
+    "genre": "History",
+    "duration": "3h 0m",
+    "poster": "https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=1000&auto=format&fit=crop",
+    "description": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb."
+  },
+  {
+    "id": 10,
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "rating": 8.6,
+    "genre": "Sci-Fi",
+    "duration": "2h 46m",
+    "poster": "https://images.unsplash.com/photo-1475139441338-693e7dbe20b6?q=80&w=1000&auto=format&fit=crop",
+    "description": "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge."
+  },
+  {
+    "id": 11,
+    "title": "Spider-Man: Multiverse",
+    "year": 2023,
+    "rating": 8.7,
+    "genre": "Animation",
+    "duration": "2h 20m",
+    "poster": "https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=1000&auto=format&fit=crop",
+    "description": "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People."
+  },
+  {
+    "id": 12,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "rating": 9.3,
+    "genre": "Drama",
+    "duration": "2h 22m",
+    "poster": "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1000&auto=format&fit=crop",
+    "description": "Two imprisoned men bond over a number of years, finding solace and eventual redemption."
+  },
+  {
+    "id": 13,
+    "title": "John Wick: Chapter 4",
+    "year": 2023,
+    "rating": 7.7,
+    "genre": "Action",
+    "duration": "2h 49m",
+    "poster": "https://images.unsplash.com/photo-1514525253361-b83f85df0f5c?q=80&w=1000&auto=format&fit=crop",
+    "description": "John Wick uncovers a path to defeating The High Table."
+  },
+  {
+    "id": 14,
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "rating": 8.0,
+    "genre": "Sci-Fi",
+    "duration": "2h 44m",
+    "poster": "https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=1000&auto=format&fit=crop",
+    "description": "A young blade runner's discovery of a long-buried secret leads him to track down Rick Deckard."
+  },
+  {
+    "id": 15,
+    "title": "Parasite",
+    "year": 2019,
+    "rating": 8.5,
+    "genre": "Crime",
+    "duration": "2h 12m",
+    "poster": "https://images.unsplash.com/photo-1594908122396-13c846c2d2fc?q=80&w=1000&auto=format&fit=crop",
+    "description": "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan."
+  },
+  {
+    "id": 16,
+    "title": "Gladiator",
+    "year": 2000,
+    "rating": 8.5,
+    "genre": "Action",
+    "duration": "2h 35m",
+    "poster": "https://images.unsplash.com/photo-1559581484-9efa2373636d?q=80&w=1000&auto=format&fit=crop",
+    "description": "A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family."
+  },
+  {
+    "id": 17,
+    "title": "The Lion King",
+    "year": 1994,
+    "rating": 8.5,
+    "genre": "Animation",
+    "duration": "1h 28m",
+    "poster": "https://images.unsplash.com/photo-1612538498456-e828a5065976?q=80&w=1000&auto=format&fit=crop",
+    "description": "Lion prince Simba and his father are targeted by his bitter uncle, who wants to ascend the throne himself."
+  },
+  {
+    "id": 18,
+    "title": "The Prestige",
+    "year": 2006,
+    "rating": 8.5,
+    "genre": "Sci-Fi",
+    "duration": "2h 10m",
+    "poster": "https://images.unsplash.com/photo-1524712245354-2c4e5e7124c1?q=80&w=1000&auto=format&fit=crop",
+    "description": "After a tragic accident, two stage magicians in 1890s London engage in a battle to create the ultimate illusion."
+  },
+  {
+    "id": 19,
+    "title": "Se7en",
+    "year": 1995,
+    "rating": 8.6,
+    "genre": "Crime",
+    "duration": "2h 7m",
+    "poster": "https://images.unsplash.com/photo-1512149177596-f817c7ef5d4c?q=80&w=1000&auto=format&fit=crop",
+    "description": "Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives."
+  },
+  {
+    "id": 20,
+    "title": "Whiplash",
+    "year": 2014,
+    "rating": 8.5,
+    "genre": "Drama",
+    "duration": "1h 46m",
+    "poster": "https://images.unsplash.com/photo-1520004434532-668416a08753?q=80&w=1000&auto=format&fit=crop",
+    "description": "A promising young drummer enrolls at a conservatory where his dreams of greatness are mentored by an instructor."
+  }
+]
