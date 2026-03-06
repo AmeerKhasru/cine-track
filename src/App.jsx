@@ -1,4 +1,8 @@
 import React, { Suspense, useEffect, useState } from 'react';
+// ১. Toastify ইম্পোর্ট করুন
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import SearchControl from './components/SearchControl/SearchControl';
@@ -11,31 +15,40 @@ function App() {
   const [promiseMovie, setPromiseMovie] = useState(null);
   const [error, setError] = useState(null);
 
-  // ১. সার্চ এবং ফিল্টার স্টেট
+  // সার্চ এবং ফিল্টার স্টেট
   const [searchQuery, setSearchQuery] = useState("");
   const [filterGenre, setFilterGenre] = useState("All");
 
-  // ২. উইশলিস্ট স্টেট (Navbar এবং Movies কার্ডের সাথে কানেক্টেড)
+  // উইশলিস্ট স্টেট
   const [wishlist, setWishlist] = useState([]);
 
-  // ৩. উইশলিস্টে মুভি অ্যাড করার ফাংশন
+  // ২. উইশলিস্টে মুভি অ্যাড করার ফাংশন (Toast সহ)
   const handleAddToWishlist = (movie) => {
-    // চেক করা হচ্ছে মুভিটি আগে থেকেই লিস্টে আছে কি না
     const isAlreadyInWishlist = wishlist.find((item) => item.id === movie.id);
 
     if (!isAlreadyInWishlist) {
       setWishlist([...wishlist, movie]);
-      // আপনি চাইলে এখানে একটি Toast Library (যেমন: react-hot-toast) ব্যবহার করতে পারেন
-      console.log(`${movie.title} added to wishlist!`);
+      
+      // সাকসেস টোস্ট
+      toast.success(`${movie.title} added to wishlist!`, {
+        position: "bottom-right",
+        autoClose: 3000,
+        theme: "dark",
+      });
     } else {
-      alert("This movie is already in your wishlist!");
+      // ওয়ার্নিং টোস্ট
+      toast.info("This movie is already in your wishlist!", {
+        position: "bottom-right",
+        autoClose: 2000,
+        theme: "dark",
+      });
     }
   };
 
   useEffect(() => {
     const fetchMovies = async () => {
       try {
-        const response = await fetch('/movie.json'); // পাবলিক ফোল্ডারে ফাইলটি থাকতে হবে
+        const response = await fetch('/movie.json'); 
         if (!response.ok) throw new Error('Failed to fetch movies.');
         const data = await response.json();
         setPromiseMovie(Promise.resolve(data));
@@ -59,7 +72,7 @@ function App() {
 
   return (
     <div className="bg-slate-950 min-h-screen selection:bg-primary selection:text-white">
-      {/* ন্যাভবারে উইশলিস্ট ডাটা এবং আইটেমগুলো পাঠানো হলো */}
+      {/* ন্যাভবার */}
       <Navbar 
         wishlistCount={wishlist.length} 
         wishlistItems={wishlist} 
@@ -67,13 +80,11 @@ function App() {
 
       <Hero />
       
-      {/* সার্চ এবং ফিল্টার সেকশন */}
       <SearchControl 
         setSearchQuery={setSearchQuery} 
         setFilterGenre={setFilterGenre} 
       />
 
-      {/* মুভি সেকশন - যেখানে addToWishlist ফাংশনটি প্রপস হিসেবে যাচ্ছে */}
       <Suspense fallback={
         <div className="py-20 flex flex-col items-center gap-4">
           <span className="loading loading-spinner loading-lg text-primary"></span>
@@ -91,8 +102,13 @@ function App() {
       </Suspense>
 
       <CTA />
-
       <Footer />
+
+      {/* ৩. টোস্ট কন্টেইনার (এটি কম্পোনেন্টগুলোর নিচে রাখতে হয়) */}
+      <ToastContainer 
+        limit={3}
+        pauseOnFocusLoss={false}
+      />
     </div>
   );
 }
