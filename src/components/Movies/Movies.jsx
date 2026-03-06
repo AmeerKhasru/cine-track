@@ -1,6 +1,6 @@
 import { use, useMemo } from "react";
 
-const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist }) => {
+const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist, setSelectedMovie }) => {
     const allMovies = use(promiseMovie);
 
     const filteredMovies = useMemo(() => {
@@ -30,7 +30,7 @@ const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist })
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                     {filteredMovies.map((movie) => (
                         <div key={movie.id} className="group bg-slate-900 border border-white/5 rounded-[2.5rem] overflow-hidden hover:border-primary/40 transition-all duration-500 hover:-translate-y-2 shadow-2xl relative">
-                            
+
                             {/* ১. পোস্টার সেকশন */}
                             <figure className="relative h-80 overflow-hidden">
                                 <img
@@ -38,9 +38,9 @@ const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist })
                                     alt={movie.title}
                                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                 />
-                                
+
                                 {/* উইশলিস্ট বাটন - কার্ডের ইমেজের ওপর ফ্লোটিং অবস্থায় */}
-                                <button 
+                                <button
                                     onClick={() => handleAddToWishlist(movie)}
                                     className="absolute top-4 right-4 z-10 btn btn-circle btn-sm bg-black/40 backdrop-blur-md border-white/10 hover:bg-primary hover:border-primary text-white transition-all duration-300 shadow-xl"
                                     title="Add to Wishlist"
@@ -64,7 +64,7 @@ const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist })
                                         {movie.genre}
                                     </span>
                                 </div>
-                                
+
                                 <div className="flex items-center gap-3 text-[11px] font-bold text-gray-500 mb-4 uppercase tracking-tighter">
                                     <span>{movie.year}</span>
                                     <span className="w-1 h-1 bg-gray-700 rounded-full"></span>
@@ -74,10 +74,13 @@ const Movies = ({ promiseMovie, searchQuery, filterGenre, handleAddToWishlist })
                                 <p className="text-sm text-gray-400 line-clamp-2 mb-6 leading-relaxed opacity-80 italic">
                                     "{movie.description}"
                                 </p>
-                                
+
                                 {/* ৩. মেইন অ্যাকশন বাটন */}
                                 <div className="flex gap-2 mt-auto">
-                                    <button className="btn btn-primary btn-sm flex-1 rounded-xl font-bold uppercase tracking-tight shadow-lg shadow-primary/20">
+                                    <button
+                                        onClick={() => setSelectedMovie(movie)} // বাটন ক্লিকের সাথে সাথে selectedMovie স্টেট আপডেট হবে
+                                        className="btn btn-primary btn-sm flex-1 rounded-xl"
+                                    >
                                         Watch Details
                                     </button>
                                 </div>
