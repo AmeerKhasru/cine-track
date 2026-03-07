@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-// Components
+// Components ইম্পোর্ট (নিশ্চিত করুন আপনার পাথগুলো সঠিক আছে)
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import SearchControl from './components/SearchControl/SearchControl';
@@ -23,6 +23,7 @@ function App() {
   const [wishlist, setWishlist] = useState([]);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [showTopBtn, setShowTopBtn] = useState(false);
 
   // ১. মুভি ডাটা ফেচ করা
   useEffect(() => {
@@ -41,31 +42,62 @@ function App() {
     fetchMovies();
   }, []);
 
-  // ২. উইশলিস্ট লজিক
+  // ২. স্ক্রল পজিশন চেক করা (Back to Top বাটনের জন্য)
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 500) {
+        setShowTopBtn(true);
+      } else {
+        setShowTopBtn(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // ৩. উইশলিস্ট হ্যান্ডলিং
   const handleAddToWishlist = (movie) => {
-    if (!wishlist.find((item) => item.id === movie.id)) {
+    const isExist = wishlist.find((item) => item.id === movie.id);
+    if (!isExist) {
       setWishlist([...wishlist, movie]);
-      toast.success(`${movie.title} added to wishlist!`);
+      toast.success(`${movie.title} added to wishlist!`, {
+        position: "bottom-right",
+        theme: "dark",
+      });
     } else {
-      toast.info("Already in your wishlist!");
+      toast.info("Already in your wishlist!", {
+        position: "bottom-right",
+        theme: "dark",
+      });
     }
   };
 
   const handleRemoveFromWishlist = (id) => {
     setWishlist(wishlist.filter(movie => movie.id !== id));
-    toast.error("Movie removed");
+    toast.error("Movie removed from wishlist", {
+      position: "bottom-right",
+      theme: "dark",
+    });
   };
 
-  // ৩. ট্রেন্ডিং এবং লেটেস্ট ফিল্টারিং
-  const trendingMovies = [...allMovies].filter(m => m.rating >= 8.5).slice(0, 5);
+  // ৪. টপ বাটনে ক্লিক করলে উপরে যাওয়া
+  const goToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // ৫. ট্রেন্ডিং এবং লেটেস্ট ফিল্টারিং
+  const trendingMovies = allMovies.filter(m => m.rating >= 8.5);
   const latestMovies = [...allMovies].sort((a, b) => b.year - a.year).slice(0, 5);
 
   return (
     <Router>
-      <div className="bg-slate-950 min-h-screen text-slate-200 selection:bg-primary selection:text-white">
+      <div className="bg-slate-950 min-h-screen text-slate-200 selection:bg-primary selection:text-white relative">
+        
+        {/* ন্যাভবার */}
         <Navbar wishlistCount={wishlist.length} wishlistItems={wishlist} />
         
         <Routes>
+          {/* হোম পেজ */}
           <Route path="/" element={
             <>
               <Hero />
@@ -75,7 +107,7 @@ function App() {
                 allMovies={allMovies}
               />
               
-              {/* সার্চ বা ফিল্টার না করলে ট্রেন্ডিং ও লেটেস্ট দেখাবে */}
+              {/* যখন ইউজার সার্চ করবে না তখন ট্রেন্ডিং ও লেটেস্ট দেখাবে */}
               {!searchQuery && filterGenre === "All" && (
                 <>
                   <TrendingSection 
@@ -89,19 +121,28 @@ function App() {
                 </>
               )}
 
-              <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
-                <Movies 
-                  movies={allMovies} 
-                  searchQuery={searchQuery} 
-                  filterGenre={filterGenre}
-                  handleAddToWishlist={handleAddToWishlist}
-                  setSelectedMovie={setSelectedMovie}
-                />
+              {/* মেইন মুভি গ্রিড */}
+              <Suspense fallback={<div className="flex justify-center py-20"><span className="loading loading-bars text-primary"></span></div>}>
+                {loading ? (
+                  <div className="text-center py-20 text-slate-500 italic uppercase tracking-widest animate-pulse font-bold">
+                    Discovering Cinema...
+                  </div>
+                ) : (
+                  <Movies 
+                    movies={allMovies} 
+                    searchQuery={searchQuery} 
+                    filterGenre={filterGenre}
+                    handleAddToWishlist={handleAddToWishlist}
+                    setSelectedMovie={setSelectedMovie}
+                  />
+                )}
               </Suspense>
+              
               <CTA />
             </>
           } />
 
+          {/* উইশলিস্ট পেজ */}
           <Route path="/wishlist" element={
             <WishlistPage 
               wishlist={wishlist} 
@@ -111,16 +152,39 @@ function App() {
           } />
         </Routes>
 
+        {/* ৬. ফ্লোটিং ব্যাক টু টপ বাটন */}
+        {showTopBtn && (
+          <button
+            onClick={goToTop}
+            className="fixed bottom-10 right-10 z-[60] btn btn-circle btn-primary shadow-[0_0_30px_rgba(79,70,229,0.6)] border-none animate-bounce hover:animate-none hover:scale-110 transition-all duration-300 group"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 group-hover:-translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+        )}
+
+        {/* ৭. মুভি ডিটেইলস মোডাল */}
         {selectedMovie && (
           <MovieDetail 
             movie={selectedMovie} 
             onClose={() => setSelectedMovie(null)} 
             handleAddToWishlist={handleAddToWishlist}
+            wishlist={wishlist}
           />
         )}
 
         <Footer />
-        <ToastContainer position="bottom-right" theme="dark" />
+        
+        {/* টোস্ট নোটিফিকেশন কন্টেইনার */}
+        <ToastContainer 
+          position="bottom-right"
+          autoClose={2500}
+          hideProgressBar={false}
+          newestOnTop={true}
+          closeOnClick
+          theme="dark"
+        />
       </div>
     </Router>
   );
