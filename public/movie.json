@@ -198,5 +198,205 @@
     "duration": "1h 46m",
     "poster": "https://images.unsplash.com/photo-1520004434532-668416a08753?q=80&w=1000&auto=format&fit=crop",
     "description": "A promising young drummer enrolls at a conservatory where his dreams of greatness are mentored by an instructor."
+  },
+  {
+    "id": 21,
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "genre": "Sci-Fi",
+    "rating": 8.8,
+    "duration": "2h 46m",
+    "poster": "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?q=80&w=500",
+    "description": "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family."
+  },
+  {
+    "id": 22,
+    "title": "Civil War",
+    "year": 2024,
+    "genre": "Action",
+    "rating": 7.4,
+    "duration": "1h 49m",
+    "poster": "https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?q=80&w=500",
+    "description": "A journey across a dystopian future America, following a team of military-embedded journalists as they race against time to reach DC."
+  },
+  {
+    "id": 23,
+    "title": "Godzilla Minus One",
+    "year": 2023,
+    "genre": "Action",
+    "rating": 8.3,
+    "duration": "2h 04m",
+    "poster": "https://images.unsplash.com/photo-1568910129154-04535381665e?q=80&w=500",
+    "description": "Post-war Japan is at its lowest point when a new crisis emerges in the form of a giant monster, baptized in the horrific power of the atomic bomb."
+  },
+  {
+    "id": 24,
+    "title": "Inside Out 2",
+    "year": 2024,
+    "genre": "Animation",
+    "rating": 8.1,
+    "duration": "1h 36m",
+    "poster": "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=500",
+    "description": "Follow Riley, in her teenage years, encountering new emotions like Anxiety and Envy."
+  },
+  {
+    "id": 25,
+    "title": "Furiosa: A Mad Max Saga",
+    "year": 2024,
+    "genre": "Action",
+    "rating": 7.8,
+    "duration": "2h 28m",
+    "poster": "https://images.unsplash.com/photo-1501532391562-441f3fb8fab6?q=80&w=500",
+    "description": "The origin story of renegade warrior Furiosa before her encounter and team-up with Mad Max."
+  },
+  {
+    "id": 26,
+    "title": "A Quiet Place: Day One",
+    "year": 2024,
+    "genre": "Horror",
+    "rating": 7.0,
+    "duration": "1h 39m",
+    "poster": "https://images.unsplash.com/photo-1505633548280-2b445f06c4d7?q=80&w=500",
+    "description": "Experience the day the world went silent in this spinoff prequel set in New York City."
+  },
+  {
+    "id": 27,
+    "title": "The Holdovers",
+    "year": 2023,
+    "genre": "Comedy",
+    "rating": 8.0,
+    "duration": "2h 13m",
+    "poster": "https://images.unsplash.com/photo-1512418490979-92798ccc1380?q=80&w=500",
+    "description": "A cranky history teacher at a remote prep school is forced to remain on campus over the holidays with a troubled student."
+  },
+  {
+    "id": 28,
+    "title": "Monkey Man",
+    "year": 2024,
+    "genre": "Action",
+    "rating": 7.0,
+    "duration": "2h 01m",
+    "poster": "https://images.unsplash.com/photo-1594908122396-98a0b0bfa227?q=80&w=500",
+    "description": "An anonymous young man unleashes a campaign of vengeance against the corrupt leaders who murdered his mother."
+  },
+  {
+    "id": 29,
+    "title": "Twisters",
+    "year": 2024,
+    "genre": "Action",
+    "rating": 7.1,
+    "duration": "2h 02m",
+    "poster": "https://images.unsplash.com/photo-1527489377706-5bf97e608852?q=80&w=500",
+    "description": "An update to the 1996 film 'Twister', centered on a new generation of storm chasers."
+  },
+  {
+    "id": 30,
+    "title": "Challengers",
+    "year": 2024,
+    "genre": "Romance",
+    "rating": 7.3,
+    "duration": "2h 11m",
+    "poster": "https://images.unsplash.com/photo-1541534741688-6078c64b5913?q=80&w=500",
+    "description": "Tashi, a tennis player turned coach, has transformed her husband into a world-famous grand slam champion."
+  },
+  {
+    "id": 31,
+    "title": "Hit Man",
+    "year": 2023,
+    "genre": "Crime",
+    "rating": 7.5,
+    "duration": "1h 55m",
+    "poster": "https://images.unsplash.com/photo-1590177607014-419b48b067f3?q=80&w=500",
+    "description": "A professor moonlighting as a fake hit man for the police department ignites a chain reaction of trouble when he falls for a client."
+  },
+  {
+    "id": 32,
+    "title": "Poor Things",
+    "year": 2023,
+    "genre": "Drama",
+    "rating": 7.9,
+    "duration": "2h 21m",
+    "poster": "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?q=80&w=500",
+    "description": "The incredible tale and fantastical evolution of Bella Baxter, a young woman brought back to life by a scientist."
+  },
+  {
+    "id": 33,
+    "title": "The Boy and the Heron",
+    "year": 2023,
+    "genre": "Animation",
+    "rating": 7.6,
+    "duration": "2h 04m",
+    "poster": "https://images.unsplash.com/photo-1578632738980-420af54547c2?q=80&w=500",
+    "description": "A young boy ventures into a world shared by the living and the dead embarks on a journey with a talking heron."
+  },
+  {
+    "id": 34,
+    "title": "Kingdom of the Planet of the Apes",
+    "year": 2024,
+    "genre": "Sci-Fi",
+    "rating": 7.0,
+    "duration": "2h 25m",
+    "poster": "https://images.unsplash.com/photo-1516339901600-2e3a8ad0f1d8?q=80&w=500",
+    "description": "Many years after the reign of Caesar, a young ape goes on a journey that will lead him to question everything."
+  },
+  {
+    "id": 35,
+    "title": "Late Night with the Devil",
+    "year": 2024,
+    "genre": "Horror",
+    "rating": 7.5,
+    "duration": "1h 33m",
+    "poster": "https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=500",
+    "description": "A live television broadcast in 1977 goes horribly wrong, unleashing evil into the nation's living rooms."
+  },
+  {
+    "id": 36,
+    "title": "Kalki 2898 AD",
+    "year": 2024,
+    "genre": "Sci-Fi",
+    "rating": 7.6,
+    "duration": "3h 01m",
+    "poster": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=500",
+    "description": "A modern-day avatar of Vishnu, a Hindu god, who is believed to have descended to earth to protect the world."
+  },
+  {
+    "id": 37,
+    "title": "Kinds of Kindness",
+    "year": 2024,
+    "genre": "Comedy",
+    "rating": 7.0,
+    "duration": "2h 44m",
+    "poster": "https://images.unsplash.com/photo-1492619334764-227af39835a8?q=80&w=500",
+    "description": "A triptych fable, following a man without choice who tries to take control of his own life."
+  },
+  {
+    "id": 38,
+    "title": "The Zone of Interest",
+    "year": 2023,
+    "genre": "History",
+    "rating": 7.5,
+    "duration": "1h 45m",
+    "poster": "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?q=80&w=500",
+    "description": "The commandant of Auschwitz and his wife strive to build a dream life for their family in a house next to the camp."
+  },
+  {
+    "id": 39,
+    "title": "Past Lives",
+    "year": 2023,
+    "genre": "Romance",
+    "rating": 7.9,
+    "duration": "1h 45m",
+    "poster": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=500",
+    "description": "Nora and Hae Sung, two deeply connected childhood friends, are wrest apart after Nora's family emigrates."
+  },
+  {
+    "id": 40,
+    "title": "Society of the Snow",
+    "year": 2023,
+    "genre": "Thriller",
+    "rating": 7.8,
+    "duration": "2h 24m",
+    "poster": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=500",
+    "description": "In 1972, a Uruguayan flight crashes in the remote heart of the Andes, forcing survivors to become each other's best hope."
   }
 ]
