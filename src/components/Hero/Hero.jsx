@@ -3,7 +3,7 @@ import React from 'react';
 const Hero = () => {
     return (
         <div 
-            className="hero min-h-[400px] max-w-[1200px] mx-auto rounded-3xl overflow-hidden relative"
+            className="hero min-h-[200px] max-w-[1200px] mx-auto rounded-3xl overflow-hidden relative"
             style={{
                 backgroundImage: "url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop')",
                 backgroundPosition: 'center',

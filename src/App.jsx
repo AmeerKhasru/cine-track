@@ -1,81 +1,128 @@
 import React, { Suspense, useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+// Components
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import SearchControl from './components/SearchControl/SearchControl';
 import Movies from './components/Movies/Movies';
-import MovieDetail from './components/MovieDetail/MovieDetail'; // নতুন ইম্পোর্ট
+import MovieDetail from './components/MovieDetail/MovieDetail';
+import TrendingSection from './components/TrendingSection/TrendingSection';
+import LatestMovies from './components/LatestMovies/LatestMovies';
+import WishlistPage from './components/WishList/WishList';
 import CTA from './components/CTA/CTA';
 import Footer from './components/Footer/Footer';
 import './App.css';
 
 function App() {
-  const [promiseMovie, setPromiseMovie] = useState(null);
-  const [error, setError] = useState(null);
+  const [allMovies, setAllMovies] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterGenre, setFilterGenre] = useState("All");
   const [wishlist, setWishlist] = useState([]);
-
-  // ১. ডিটেইলস দেখানোর জন্য স্টেট
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const handleAddToWishlist = (movie) => {
-    const isExist = wishlist.find((item) => item.id === movie.id);
-    if (!isExist) {
-      setWishlist([...wishlist, movie]);
-      toast.success(`${movie.title} added to wishlist!`, { theme: "dark" });
-    } else {
-      toast.info("Already in your wishlist!", { theme: "dark" });
-    }
-  };
-
+  // ১. মুভি ডাটা ফেচ করা
   useEffect(() => {
     const fetchMovies = async () => {
       try {
         const response = await fetch('/movie.json');
         if (!response.ok) throw new Error('Failed to fetch movies.');
         const data = await response.json();
-        setPromiseMovie(Promise.resolve(data));
+        setAllMovies(data);
+        setLoading(false);
       } catch (err) {
-        setError(err.message);
+        toast.error("Error loading movies!");
+        setLoading(false);
       }
     };
     fetchMovies();
   }, []);
 
-  return (
-    <div className="bg-slate-950 min-h-screen">
-      <Navbar wishlistCount={wishlist.length} wishlistItems={wishlist} />
-      <Hero />
-      <SearchControl setSearchQuery={setSearchQuery} setFilterGenre={setFilterGenre} />
+  // ২. উইশলিস্ট লজিক
+  const handleAddToWishlist = (movie) => {
+    if (!wishlist.find((item) => item.id === movie.id)) {
+      setWishlist([...wishlist, movie]);
+      toast.success(`${movie.title} added to wishlist!`);
+    } else {
+      toast.info("Already in your wishlist!");
+    }
+  };
 
-      <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
-        {promiseMovie && (
-          <Movies 
-            promiseMovie={promiseMovie} 
-            searchQuery={searchQuery} 
-            filterGenre={filterGenre}
+  const handleRemoveFromWishlist = (id) => {
+    setWishlist(wishlist.filter(movie => movie.id !== id));
+    toast.error("Movie removed");
+  };
+
+  // ৩. ট্রেন্ডিং এবং লেটেস্ট ফিল্টারিং
+  const trendingMovies = [...allMovies].filter(m => m.rating >= 8.5).slice(0, 5);
+  const latestMovies = [...allMovies].sort((a, b) => b.year - a.year).slice(0, 5);
+
+  return (
+    <Router>
+      <div className="bg-slate-950 min-h-screen text-slate-200 selection:bg-primary selection:text-white">
+        <Navbar wishlistCount={wishlist.length} wishlistItems={wishlist} />
+        
+        <Routes>
+          <Route path="/" element={
+            <>
+              <Hero />
+              <SearchControl 
+                setSearchQuery={setSearchQuery} 
+                setFilterGenre={setFilterGenre} 
+                allMovies={allMovies}
+              />
+              
+              {/* সার্চ বা ফিল্টার না করলে ট্রেন্ডিং ও লেটেস্ট দেখাবে */}
+              {!searchQuery && filterGenre === "All" && (
+                <>
+                  <TrendingSection 
+                    movies={trendingMovies} 
+                    setSelectedMovie={setSelectedMovie} 
+                  />
+                  <LatestMovies 
+                    movies={latestMovies} 
+                    setSelectedMovie={setSelectedMovie} 
+                  />
+                </>
+              )}
+
+              <Suspense fallback={<div className="text-center py-20">Loading...</div>}>
+                <Movies 
+                  movies={allMovies} 
+                  searchQuery={searchQuery} 
+                  filterGenre={filterGenre}
+                  handleAddToWishlist={handleAddToWishlist}
+                  setSelectedMovie={setSelectedMovie}
+                />
+              </Suspense>
+              <CTA />
+            </>
+          } />
+
+          <Route path="/wishlist" element={
+            <WishlistPage 
+              wishlist={wishlist} 
+              handleRemoveFromWishlist={handleRemoveFromWishlist}
+              setSelectedMovie={setSelectedMovie} 
+            />
+          } />
+        </Routes>
+
+        {selectedMovie && (
+          <MovieDetail 
+            movie={selectedMovie} 
+            onClose={() => setSelectedMovie(null)} 
             handleAddToWishlist={handleAddToWishlist}
-            setSelectedMovie={setSelectedMovie} // এখানে setSelectedMovie পাঠানো হলো
           />
         )}
-      </Suspense>
 
-      {/* ২. আলাদা কম্পোনেন্টে মুভি ডিটেইলস */}
-      {selectedMovie && (
-        <MovieDetail 
-          movie={selectedMovie} 
-          onClose={() => setSelectedMovie(null)} 
-          handleAddToWishlist={handleAddToWishlist}
-        />
-      )}
-
-      <CTA />
-      <Footer />
-      <ToastContainer />
-    </div>
+        <Footer />
+        <ToastContainer position="bottom-right" theme="dark" />
+      </div>
+    </Router>
   );
 }
 

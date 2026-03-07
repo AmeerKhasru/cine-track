@@ -1,33 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { toast } from 'react-toastify';
 
 const CTA = () => {
-    return (
-        <div className="max-w-[1200px] mx-auto px-4 py-20">
-            <div className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-primary to-purple-800 rounded-[3rem] p-12 md:p-20 text-center shadow-2xl shadow-primary/30">
-                {/* ব্যাকগ্রাউন্ড ডেকোরেশন */}
-                <div className="absolute top-0 left-0 w-32 h-32 bg-white/10 rounded-full -translate-x-16 -translate-y-16 blur-3xl"></div>
-                <div className="absolute bottom-0 right-0 w-40 h-40 bg-black/20 rounded-full translate-x-20 translate-y-20 blur-3xl"></div>
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-                <div className="relative z-10 max-w-2xl mx-auto">
-                    <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tighter leading-tight">
-                        READY TO BUILD YOUR <br /> 
-                        <span className="text-yellow-400">ULTIMATE</span> WATCHLIST?
-                    </h2>
-                    <p className="text-white/90 text-lg mb-10 leading-relaxed">
-                        Join thousands of movie enthusiasts. Track your progress, discover hidden gems, and never miss a blockbuster again. 
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button className="btn btn-lg bg-white text-primary border-none hover:bg-slate-100 px-10 rounded-2xl font-bold text-lg shadow-lg">
-                            Get Started Free
-                        </button>
-                        <button className="btn btn-lg btn-outline border-white text-white hover:bg-white/10 px-10 rounded-2xl font-bold text-lg">
-                            Learn More
-                        </button>
-                    </div>
-                </div>
-            </div>
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    
+    if (!email) {
+      toast.error("Please enter a valid email!");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // একটি ফেক API কল সিমুলেট করা হচ্ছে
+    setTimeout(() => {
+      toast.success("Welcome to the CINETRACK family! Check your inbox.");
+      setEmail(""); // ইনপুট ফিল্ড খালি করা
+      setIsSubmitting(false);
+    }, 1500);
+  };
+
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-20">
+      <div className="relative overflow-hidden bg-indigo-600 rounded-[3rem] p-8 md:p-16 shadow-2xl shadow-indigo-500/20">
+        
+        {/* Background Decor */}
+        <div className="absolute top-0 right-0 -mt-20 -mr-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-64 h-64 bg-black/20 rounded-full blur-3xl"></div>
+
+        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+          <div className="text-center md:text-left md:max-w-xl">
+            <h2 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4 italic uppercase tracking-tighter">
+              Ready to track your <span className="text-black/40">next watch?</span>
+            </h2>
+            <p className="text-indigo-100 text-lg opacity-80">
+              Join 5,000+ movie lovers. Get notified about latest blockbusters and personalized recommendations.
+            </p>
+          </div>
+
+          <div className="w-full md:w-auto">
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3 bg-white/10 p-2 rounded-[2rem] backdrop-blur-md border border-white/20">
+              <input 
+                type="email" 
+                placeholder="Enter your email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input input-ghost w-full sm:w-64 focus:bg-transparent text-white placeholder:text-indigo-200 border-none focus:outline-none"
+              />
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className={`btn btn-white rounded-[1.5rem] px-8 font-bold uppercase tracking-wider transition-all shadow-xl ${isSubmitting ? 'loading' : ''}`}
+              >
+                {isSubmitting ? 'Joining...' : 'Get Started'}
+              </button>
+            </form>
+            <p className="text-[10px] text-center mt-3 text-indigo-200 opacity-60 uppercase font-bold tracking-widest">
+              No spam, ever. Unsubscribe anytime.
+            </p>
+          </div>
         </div>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default CTA;
