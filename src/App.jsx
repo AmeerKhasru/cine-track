@@ -43,15 +43,15 @@ function App() {
   const handleAddToWishlist = (movie) => {
     if (!wishlist.find(m => m.id === movie.id)) {
       setWishlist([...wishlist, movie]);
-      toast.success(`${movie.title} wishlist-ay add hoyeche!`);
+      toast.success(`${movie.title} added in Wishlist!`);
     } else {
-      toast.info("Eta agei add kora hoyeche!");
+      toast.info("Already added in Wishlist!");
     }
   };
 
   const handleRemoveFromWishlist = (id) => {
     setWishlist(wishlist.filter(m => m.id !== id));
-    toast.warn("Wishlist theke remove kora holo");
+    toast.warn("Removed From Wishlist.");
   };
 
   const trendingMovies = allMovies.filter(m => m.rating >= 8.5);
