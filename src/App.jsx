@@ -3,9 +3,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-// সব কম্পোনেন্ট ইম্পোর্ট (আপনার রিকোয়েস্ট অনুযায়ী সাজানো)
+// সব কম্পোনেন্ট ইম্পোর্ট
 import Navbar from './components/Navbar/Navbar';
-import FloatingWishlist from './components/FloatingWishlist/FloatingWishlist'; // নতুন ইম্পোর্ট
+import FloatingWishlist from './components/FloatingWishlist/FloatingWishlist';
 import Hero from './components/Hero/Hero';
 import SearchControl from './components/SearchControl/SearchControl';
 import Movies from './components/Movies/Movies';
@@ -14,6 +14,7 @@ import TrendingSection from './components/TrendingSection/TrendingSection';
 import LatestMovies from './components/LatestMovies/LatestMovies';
 import WishlistPage from './components/WishList/WishList';
 import Footer from './components/Footer/Footer';
+import SignUpModal from './components/SignUpModal/SignUpModal';
 
 function App() {
   const [allMovies, setAllMovies] = useState([]);
@@ -22,8 +23,12 @@ function App() {
   const [wishlist, setWishlist] = useState([]);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [user, setUser] = useState(null);
 
-  // মুভি ডাটা ফেচ
+  // Modal States
+  const [isSignUpOpen, setIsSignUpOpen] = useState(false);
+
+  // ১. মুভি ডাটা ফেচ
   useEffect(() => {
     fetch('/movie.json')
       .then(res => res.json())
@@ -31,7 +36,7 @@ function App() {
       .catch(() => toast.error("Movies load hotay somossa hoyeche!"));
   }, []);
 
-  // Scroll position check (Back to Top button er jonno)
+  // ২. Scroll position check (Back to Top)
   useEffect(() => {
     const handleScroll = () => {
       setShowTopBtn(window.scrollY > 500);
@@ -40,6 +45,7 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // ৩. উইশলিস্ট হ্যান্ডলার
   const handleAddToWishlist = (movie) => {
     if (!wishlist.find(m => m.id === movie.id)) {
       setWishlist([...wishlist, movie]);
@@ -54,26 +60,57 @@ function App() {
     toast.warn("Removed From Wishlist.");
   };
 
+  // ৪. অথেনটিকেশন হ্যান্ডলার
+  const handleSignUp = (userData) => {
+    setUser({
+      name: userData.name,
+      avatar: `https://ui-avatars.com/api/?name=${userData.name}&background=random`
+    });
+    toast.success(`Welcome to CineTrack, ${userData.name}!`);
+    setIsSignUpOpen(false);
+  };
+
+  const handleLogin = () => {
+    setUser({ name: "Alex Jhon", avatar: "https://i.pravatar.cc/150?u=alex" });
+    toast.success("Welcome back, Alex!");
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    toast.info("Logged out successfully");
+  };
+
+  // ৫. ডাটা ফিল্টারিং
   const trendingMovies = allMovies.filter(m => m.rating >= 8.5);
   const latestMovies = [...allMovies].sort((a, b) => b.year - a.year).slice(0, 6);
 
   return (
     <Router>
       <div className="bg-slate-950 min-h-screen text-slate-200 relative selection:bg-primary selection:text-white font-sans">
-        
+
         {/* Navigation & Floating UI */}
-        <Navbar wishlistCount={wishlist.length} />
+        <Navbar
+          wishlistCount={wishlist.length}
+          wishlistItems={wishlist}
+          user={user}
+          onSignInClick={handleLogin} // Sign In বাটন ক্লিক করলে লগইন হবে
+          onSignUpClick={() => setIsSignUpOpen(true)} // Sign Up বাটন ক্লিক করলে মোডাল খুলবে
+          onLogout={handleLogout}
+        />
+        
         <FloatingWishlist count={wishlist.length} />
 
         <Routes>
           <Route path="/" element={
             <div className="pb-20">
               <Hero />
-              <SearchControl 
-                setSearchQuery={setSearchQuery} 
-                setFilterGenre={setFilterGenre} 
-              />
               
+              <SearchControl
+                setSearchQuery={setSearchQuery}
+                setFilterGenre={setFilterGenre}
+                allMovies={allMovies} // এটি না পাঠালে সার্চ কন্ট্রোল এরর দিবে
+              />
+
               {!searchQuery && filterGenre === "All" && (
                 <>
                   <TrendingSection movies={trendingMovies} setSelectedMovie={setSelectedMovie} />
@@ -81,9 +118,9 @@ function App() {
                 </>
               )}
 
-              <Movies 
-                movies={allMovies} 
-                searchQuery={searchQuery} 
+              <Movies
+                movies={allMovies}
+                searchQuery={searchQuery}
                 filterGenre={filterGenre}
                 handleAddToWishlist={handleAddToWishlist}
                 setSelectedMovie={setSelectedMovie}
@@ -93,10 +130,10 @@ function App() {
           } />
 
           <Route path="/wishlist" element={
-            <WishlistPage 
-              wishlist={wishlist} 
+            <WishlistPage
+              wishlist={wishlist}
               handleRemoveFromWishlist={handleRemoveFromWishlist}
-              setSelectedMovie={setSelectedMovie} 
+              setSelectedMovie={setSelectedMovie}
             />
           } />
         </Routes>
@@ -113,11 +150,18 @@ function App() {
           </button>
         )}
 
-        {/* Modal */}
+        {/* Sign Up Modal */}
+        <SignUpModal 
+          isOpen={isSignUpOpen} 
+          onClose={() => setIsSignUpOpen(false)} 
+          onSignUp={handleSignUp} 
+        />
+
+        {/* Movie Detail Modal */}
         {selectedMovie && (
-          <MovieDetail 
-            movie={selectedMovie} 
-            onClose={() => setSelectedMovie(null)} 
+          <MovieDetail
+            movie={selectedMovie}
+            onClose={() => setSelectedMovie(null)}
             handleAddToWishlist={handleAddToWishlist}
             wishlist={wishlist}
           />
@@ -130,4 +174,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 
