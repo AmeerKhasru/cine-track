@@ -4,6 +4,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 // সব কম্পোনেন্ট ইম্পোর্ট
+import AuthModal from './components/AuthModal/AuthModal';
 import Navbar from './components/Navbar/Navbar';
 import FloatingWishlist from './components/FloatingWishlist/FloatingWishlist';
 import Hero from './components/Hero/Hero';
@@ -14,7 +15,7 @@ import TrendingSection from './components/TrendingSection/TrendingSection';
 import LatestMovies from './components/LatestMovies/LatestMovies';
 import WishlistPage from './components/WishList/WishList';
 import Footer from './components/Footer/Footer';
-import SignUpModal from './components/SignUpModal/SignUpModal';
+
 
 function App() {
   const [allMovies, setAllMovies] = useState([]);
@@ -23,10 +24,8 @@ function App() {
   const [wishlist, setWishlist] = useState([]);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [user, setUser] = useState(null);
-
-  // Modal States
-  const [isSignUpOpen, setIsSignUpOpen] = useState(false);
 
   // ১. মুভি ডাটা ফেচ
   useEffect(() => {
@@ -61,23 +60,17 @@ function App() {
   };
 
   // ৪. অথেনটিকেশন হ্যান্ডলার
-  const handleSignUp = (userData) => {
+  const handleAuth = (data) => {
     setUser({
-      name: userData.name,
-      avatar: `https://ui-avatars.com/api/?name=${userData.name}&background=random`
+      name: data.name,
+      avatar: `https://ui-avatars.com/api/?name=${data.name}&background=random&color=fff`
     });
-    toast.success(`Welcome to CineTrack, ${userData.name}!`);
-    setIsSignUpOpen(false);
-  };
 
-  const handleLogin = () => {
-    setUser({ name: "Alex Jhon", avatar: "https://i.pravatar.cc/150?u=alex" });
-    toast.success("Welcome back, Alex!");
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    toast.info("Logged out successfully");
+    if (data.type === 'Login') {
+      toast.success(`Welcome back, ${data.name}!`);
+    } else {
+      toast.success(`Account created for ${data.name}!`);
+    }
   };
 
   // ৫. ডাটা ফিল্টারিং
@@ -91,24 +84,30 @@ function App() {
         {/* Navigation & Floating UI */}
         <Navbar
           wishlistCount={wishlist.length}
-          wishlistItems={wishlist}
           user={user}
-          onSignInClick={handleLogin} // Sign In বাটন ক্লিক করলে লগইন হবে
-          onSignUpClick={() => setIsSignUpOpen(true)} // Sign Up বাটন ক্লিক করলে মোডাল খুলবে
-          onLogout={handleLogout}
+          onSignInClick={() => setIsAuthOpen(true)}
+          onSignUpClick={() => setIsAuthOpen(true)}
+          onLogout={() => setUser(null)}
         />
-        
+
+        {/* ডায়নামিক অথেনটিকেশন মোডাল */}
+        <AuthModal
+          isOpen={isAuthOpen}
+          onClose={() => setIsAuthOpen(false)}
+          onAuthSuccess={handleAuth}
+        />
+
         <FloatingWishlist count={wishlist.length} />
 
         <Routes>
           <Route path="/" element={
             <div className="pb-20">
               <Hero />
-              
+
               <SearchControl
                 setSearchQuery={setSearchQuery}
                 setFilterGenre={setFilterGenre}
-                allMovies={allMovies} // এটি না পাঠালে সার্চ কন্ট্রোল এরর দিবে
+                allMovies={allMovies}
               />
 
               {!searchQuery && filterGenre === "All" && (
@@ -150,13 +149,6 @@ function App() {
           </button>
         )}
 
-        {/* Sign Up Modal */}
-        <SignUpModal 
-          isOpen={isSignUpOpen} 
-          onClose={() => setIsSignUpOpen(false)} 
-          onSignUp={handleSignUp} 
-        />
-
         {/* Movie Detail Modal */}
         {selectedMovie && (
           <MovieDetail
@@ -174,4 +166,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;
