@@ -50,7 +50,7 @@ function App() {
       setWishlist([...wishlist, movie]);
       toast.success(`${movie.title} added in Wishlist!`);
     } else {
-      toast.info("Already added in Wishlist!");
+      toast.info("Already added in your Wishlist!");
     }
   };
 
