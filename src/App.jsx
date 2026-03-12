@@ -32,7 +32,7 @@ function App() {
     fetch('/movie.json')
       .then(res => res.json())
       .then(data => setAllMovies(data))
-      .catch(() => toast.error("Movies load hotay somossa hoyeche!"));
+      .catch(() => toast.error("An error occurred while loading the movie files!"));
   }, []);
 
   // ২. Scroll position check (Back to Top)
